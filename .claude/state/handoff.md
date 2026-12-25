@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 2026-11-19
+Last updated: 2026-12-25
 
 <!-- ของสด: งานถึงไหน คิวอะไรต่อ ติดคำถามอะไร — โหลดเข้า context ทุก session ผ่าน
      CLAUDE.md import · อัปเดตผ่าน /ugt-handoff ตอนจบทุก work chunk แล้ว commit
@@ -9,12 +9,13 @@ Last updated: 2026-11-19
 
 ## In progress
 
-- Nothing in progress — `main` = `develop` (PR pakornkub/ugt-lube-monitoring#3, 2026-11-19). Both are deployed:
-  prod https://ugtweb.ube.co.th/ugt-lube-monitoring (Jenkins prod #3 SUCCESS — credential `env-ugt-lube-monitoring`
-  added by the admin, `/api/health` healthy) · dev https://ugtweb.ube.co.th/ugt-lube-monitoring-dev (dev #5 SUCCESS).
+- Nothing in progress. `develop` is ahead of `main` by the 2026-12-24/25 changes below, live on dev (#8 SUCCESS),
+  not on prod: https://ugtweb.ube.co.th/ugt-lube-monitoring · https://ugtweb.ube.co.th/ugt-lube-monitoring-dev
 
 ## Next
 
+- Try on dev, then merge `develop` → `main`: SSO login/logout, a page with data (`tedious` moved), PDF export
+  (`dompurify` moved) — not tested after the 2026-12-25 dependency update. Prod still has the old versions
 - Admin values are in `.env` / `.env.dev` / `.env.local` (2026-11-19). **`.env.local` still points at the prod DB
   `UGT_LubeMonitoring`** — switch it to `UGT_LubeMonitoring_DEV` before `npm run dev`. Dev live test left BLOCKED:
   a `SiteAccess`-limited second account, lab Excel re-import overwrite prompt, logout · the compose `cron` service (prod only)
@@ -32,6 +33,10 @@ Last updated: 2026-11-19
 
 ## Done (newest first — keep only ~10; older history lives in git and board.md)
 
+- 2026-12-25 Dependency advisories (PR #5, `dcffaa4`): `cross-spawn` 7.1.2 (critical), `tedious` 20.6.0, `dompurify`
+  3.5.2, overrides `mysql2` ^3.27.0 and `effect` ^3.22.5; Prisma stays 7.9.1 (keep `prisma` and `@prisma/client` on the
+  same version: `npm audit fix` moves only the CLI). `npm audit` = 0, 242 tests pass, dev #8 OWASP + Quality Gate pass
+- 2026-12-24 Build mail uses `NOTIFY_FROM` instead of `SMTP_FROM` (PR #4, `Jenkinsfile`)
 - 2026-11-19 Live test on dev (build #4) vs upstream `theerametViset/UGT-lube-monitoring` (head = our `9a0b9d6`):
   17 PASS · 0 FAIL · 3 BLOCKED (a `SiteAccess`-limited user, lab Excel overwrite prompt, logout). Mail: report +
   digest test sent through the org relay with `dev-mode:enable` on the admin role (both reached the inbox — confirmed by the owner; permission removed after).
